@@ -5,7 +5,7 @@ description: Give someone read-only access to a set of objects with a sharing ke
 
 # Share with a Sharing Key
 
-A sharing key gives someone read-only access to a set of [objects](../core-concepts/objects.md) you choose. Unlike a [share URL](./share-an-object.md), you can take that access back: detach one object or revoke the whole key at any time, or give the key an expiry. The recipient needs only the indexer URL and the key's seed. They don't need an account or your approval, and your account pays for their downloads.
+A sharing key gives someone read-only access to a set of [objects](../core-concepts/objects.md) you choose. Unlike a [share URL](./share-an-object.md), you can take that access back: revoke the key at any time, or give it an expiry. The recipient needs only the indexer URL and the key's seed. They don't need an account or your approval, and your account pays for their downloads.
 
 The owner snippets assume a [connected SDK](../quickstart/connect-to-an-indexer.md) named `sdk` (`client` and `ctx` in Go), objects you've already [pinned](../core-concepts/pinning.md) in `objects`, and the ID of one of them in `object_id` (`objectID` in Go, `objectId` in Dart and JavaScript). The recipient snippets assume the seed as a hex string in `seed_hex` (`seedHex` in Go, Dart and Node).
 
@@ -422,6 +422,8 @@ These examples read the first 100 objects. A page holds at most 500; pass an off
 ## Stop sharing
 
 Detach one object with `unshare_object()`, or revoke the whole key with `revoke_sharing_key()`, which deletes the key and detaches every object at once. Neither call deletes the objects from your account. Deleting an object, on the other hand, detaches it from every key.
+
+Detaching only removes an object from what the recipient can list and fetch. A recipient who already fetched it can keep downloading it for as long as the key works, because the key's download access isn't tied to particular objects. To take back access to an object, revoke the key and attach whatever should stay shared to a new key.
 
 === "Rust"
     ```rust
