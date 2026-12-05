@@ -20,6 +20,7 @@
       { "title": "Object Metadata", "path": "recipes/object-metadata.md" },
       { "title": "List & Sync Objects", "path": "recipes/list-and-sync-objects.md" },
       { "title": "Share an Object", "path": "recipes/share-an-object.md" },
+      { "title": "Share with a Sharing Key", "path": "recipes/share-with-a-sharing-key.md" },
       { "title": "Delete Objects", "path": "recipes/delete-objects.md" }
     ]
   },

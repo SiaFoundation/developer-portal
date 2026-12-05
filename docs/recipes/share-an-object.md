@@ -10,7 +10,7 @@ Generate a time-limited URL that anyone can use to download an [object](../core-
 > [!WARNING]
 > **Share URLs are public links.** A share URL grants access to **anyone who has it**. It can't be restricted to specific users or revoked once shared. Even after the URL expires, anyone who accessed it could have [pinned](../core-concepts/pinning.md) the object into their own account.
 >
-> To share a set of objects with access you can revoke, use a [sharing key](../core-concepts/indexers.md#access-controls) instead (Rust, Python, JavaScript and Dart SDKs).
+> To share a set of objects with access you can revoke, [share them with a sharing key](./share-with-a-sharing-key.md) instead.
 
 A malformed share URL is rejected before any network call: the SDK validates that the URL's encryption-key fragment is base64url-encoded and decodes to exactly 32 bytes, so a corrupted or hand-edited link fails immediately with a clear error instead of silently downloading garbage.
 
