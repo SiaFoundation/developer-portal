@@ -15,6 +15,9 @@ The flow is short: your app requests a connection, the user approves it once, an
 * **A unique 32-byte App ID** — Generate once per app and hardcode it. Changing it changes your users' derived keys and loses access to their data.
 * **The Sia Storage SDK** — See [Install the SDK](index.md#install-the-sdk).
 
+> [!NOTE]
+> **Dart:** with `sia_storage` 0.4.0, a pure Dart program (one that doesn't use Flutter) can't load the SDK's native library yet, so the Dart examples in these quickstarts don't run with `dart run` as written. See [sia_storage_dart#27](https://github.com/SiaFoundation/sia_storage_dart/issues/27).
+
 > [!WARNING]
 > **The user's BIP-39 recovery phrase is their master key.**
 >
