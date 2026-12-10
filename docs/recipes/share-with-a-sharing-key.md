@@ -10,7 +10,7 @@ A sharing key gives someone read-only access to a set of [objects](../core-conce
 The owner snippets assume a [connected SDK](../quickstart/connect-to-an-indexer.md) named `sdk` (`client` and `ctx` in Go), objects you've already [pinned](../core-concepts/pinning.md) in `objects`, and the ID of one of them in `object_id` (`objectID` in Go, `objectId` in Dart and JavaScript). The recipient snippets assume the seed as a hex string in `seed_hex` (`seedHex` in Go, Dart and Node).
 
 > [!WARNING]
-> **The seed is the credential.** Anyone who has it can read every object attached to the key until you revoke the key or it expires. Send it only over a channel you'd trust with a password.
+> **The seed is the credential.** Anyone who has it can read every object attached to the key until you revoke the key or it expires, and can pin any of them into their own account to keep it after that. Send it only over a channel you'd trust with a password.
 
 ## Create a key and attach objects
 
@@ -140,7 +140,7 @@ How the seed reaches the recipient is up to your app. A web app can put the seed
 
 ## Read the shared objects
 
-The recipient connects with the indexer URL and the seed. `object_summaries()` lists the shared objects without their slabs, which is enough to show their IDs, sizes and metadata. To download one, fetch the full object by ID with `object()`. Recipients can list and download, but they can't upload, pin or delete.
+The recipient connects with the indexer URL and the seed. `object_summaries()` lists the shared objects without their slabs, which is enough to show their IDs, sizes and metadata. To download one, fetch the full object by ID with `object()`. Through the sharing key, recipients can list and download, but they can't upload, pin or delete. A recipient with an account of their own can still pin a shared object into it, and it then stays readable to them even after you revoke the key.
 
 === "Rust"
     ```rust
