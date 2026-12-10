@@ -24,7 +24,7 @@ For independent host failures at any reasonable rate, this is the difference bet
 
 ## Cost on the wire
 
-Erasure coding isn't free on upload. Pushing a slab to the network transfers `(N+M)/N` × the slab's data (3× by default), and slabs are uploaded whole: with the defaults, an object of 40 MiB or less still uploads a full 120 MiB slab. [Upload Packing](../recipes/upload-packing.md) lets small objects share one. Downloads work differently: any N shards rebuild a slab, so the SDK requests more than N, uses the first N that arrive, and cancels the rest. A slow or unreachable provider doesn't hold the download up, but download traffic is above the raw size, by an amount that depends on how many of the extra reads finish first. Progress callbacks count only the shards the SDK uses, so download progress tracks the raw size.
+Erasure coding isn't free on upload. A slab is always uploaded whole: with the defaults, a slab holds up to 40 MiB of data and uploads as 120 MiB, `(N+M)/N` = 3× its capacity, so an object of 40 MiB or less still uploads 120 MiB. [Upload Packing](../recipes/upload-packing.md) lets small objects share a slab. Downloads work differently: any N shards rebuild a slab, so the SDK requests more than N, uses the first N that arrive, and cancels the rest. A slow or unreachable provider doesn't hold the download up, but download traffic is above the raw size, by an amount that depends on how many of the extra reads finish first. Progress callbacks count only the shards the SDK uses, so download progress tracks the raw size.
 
 This is why progress for [uploads vs. downloads](../recipes/track-progress.md) uses different denominators.
 
