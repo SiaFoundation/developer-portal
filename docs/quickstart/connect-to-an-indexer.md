@@ -16,6 +16,9 @@ The flow is short: your app requests a connection, the user approves it once, an
 * **The Sia Storage SDK** — See [Install the SDK](index.md#install-the-sdk).
 
 > [!NOTE]
+> **Go:** the SDK calls the Rust SDK through cgo, so it needs Go 1.27 or later and a C compiler, and it doesn't build with `CGO_ENABLED=0`. It runs on macOS, Linux and Windows, on amd64 and arm64. On Linux it needs glibc, so it doesn't build in a musl-based image such as Alpine.
+
+> [!NOTE]
 > **Dart:** with `sia_storage` 0.4.0, a pure Dart program (one that doesn't use Flutter) can't load the SDK's native library yet, so the Dart examples in these quickstarts don't run with `dart run` as written. See [sia_storage_dart#27](https://github.com/SiaFoundation/sia_storage_dart/issues/27).
 
 > [!WARNING]
@@ -204,9 +207,9 @@ The flow is short: your app requests a connection, the user approves it once, an
     async def main():
         # Configure your app identity details
         meta = AppMetadata(
-            # Replace `appId` with your real 32-byte App ID (hex-encoded, 64 chars).
+            # Replace this with your real 32-byte App ID (hex-encoded, 64 chars).
             # Generate this ONCE and keep it stable forever for your app.
-            id=b"your-32-byte-app-id.............",
+            id=bytes.fromhex("0000000000000000000000000000000000000000000000000000000000000000"),
             name="My App",
             description="Demo application",
             service_url="https://example.com",
