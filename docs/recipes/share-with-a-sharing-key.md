@@ -5,12 +5,12 @@ description: Give someone read-only access to a set of objects with a sharing ke
 
 # Share with a Sharing Key
 
-A sharing key gives someone read-only access to a set of [objects](../core-concepts/objects.md) you choose. Unlike a [share URL](./share-an-object.md), you can take that access back: revoke the key at any time, or give it an expiry. The recipient needs only the indexer URL and the key's seed. They don't need an account or your approval, and your account pays for their downloads.
+A sharing key gives someone read-only access to a set of [objects](../core-concepts/objects.md) you choose. Unlike a [share URL](./share-an-object.md), you can take that access back: revoke the key at any time, or give it an expiry. Revoking ends access through the key, but not to objects a recipient already [pinned](../core-concepts/pinning.md) into an account of their own. The recipient needs only the indexer URL and the key's seed. They don't need an account or your approval, and your account pays for their downloads.
 
 The owner snippets assume a [connected SDK](../quickstart/connect-to-an-indexer.md) named `sdk` (`client` and `ctx` in Go), objects you've already [pinned](../core-concepts/pinning.md) in `objects`, and the ID of one of them in `object_id` (`objectID` in Go, `objectId` in Dart and JavaScript). The recipient snippets assume the seed as a hex string in `seed_hex` (`seedHex` in Go, Dart and Node).
 
 > [!WARNING]
-> **The seed is the credential.** Anyone who has it can read every object attached to the key until you revoke the key or it expires, and can pin any of them into their own account to keep it after that. Send it only over a channel you'd trust with a password.
+> **The seed is the credential.** Anyone who has it can read every object attached to the key until you revoke the key or it expires. Send it only over a channel you'd trust with a password.
 
 ## Create a key and attach objects
 
@@ -140,7 +140,7 @@ How the seed reaches the recipient is up to your app. A web app can put the seed
 
 ## Read the shared objects
 
-The recipient connects with the indexer URL and the seed. `object_summaries()` lists the shared objects without their slabs, which is enough to show their IDs, sizes and metadata. To download one, fetch the full object by ID with `object()`. Through the sharing key, recipients can list and download, but they can't upload, pin or delete. A recipient with an account of their own can still pin a shared object into it, and it then stays readable to them even after you revoke the key.
+The recipient connects with the indexer URL and the seed. `object_summaries()` lists the shared objects without their slabs, which is enough to show their IDs, sizes and metadata. To download one, fetch the full object by ID with `object()`. Through the sharing key, recipients can list and download, but they can't upload, pin or delete.
 
 === "Rust"
     ```rust
@@ -423,7 +423,7 @@ These examples read the first 100 objects. A page holds at most 500; pass an off
 
 Detach one object with `unshare_object()`, or revoke the whole key with `revoke_sharing_key()`, which deletes the key and detaches every object at once. Neither call deletes the objects from your account. Deleting an object, on the other hand, detaches it from every key.
 
-Detaching only removes an object from what the recipient can list and fetch. A recipient who already fetched it can keep downloading it for as long as the key works, because the key's download access isn't tied to particular objects. To take back access to an object, revoke the key and attach whatever should stay shared to a new key.
+Detaching only removes an object from what the recipient can list and fetch. A recipient who already fetched it can keep downloading it for as long as the key works, because the key's download access isn't tied to particular objects. To take back access to an object, revoke the key and attach whatever should stay shared to a new key. Revoking doesn't reach an object the recipient already pinned into an account of their own.
 
 === "Rust"
     ```rust
