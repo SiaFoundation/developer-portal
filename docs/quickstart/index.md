@@ -19,10 +19,6 @@ Getting to a working app takes four steps: install an SDK, [connect a storage ac
     ```sh
     go get go.sia.tech/siastorage@latest
     ```
-
-    The Go SDK calls the Rust SDK through cgo, so it needs Go 1.27 or later and a C compiler, and it
-    doesn't build with `CGO_ENABLED=0`. It runs on macOS, Linux and Windows, on amd64 and arm64.
-    On Linux it needs glibc, so it doesn't build in a musl-based image such as Alpine.
 === "Python"
     ```sh
     pip install sia-storage

@@ -189,9 +189,9 @@ Once you have established a successful connection, you’re ready to store your 
     async def main():
         # Configure your app identity details
         meta = AppMetadata(
-            # Replace `appId` with your real 32-byte App ID (hex-encoded, 64 chars).
+            # Replace this with your real 32-byte App ID (hex-encoded, 64 chars).
             # Generate this ONCE and keep it stable forever for your app.
-            id=b"your-32-byte-app-id.............",
+            id=bytes.fromhex("0000000000000000000000000000000000000000000000000000000000000000"),
             name="My App",
             description="Demo application",
             service_url="https://example.com",

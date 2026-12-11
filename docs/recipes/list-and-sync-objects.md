@@ -44,7 +44,6 @@ This record keeps the size and the `File Name` and `mime` fields from [Object Me
     /// Builds a record from an object's metadata. Metadata that isn't a JSON
     /// object falls back to the defaults below.
     fn to_record(object: &Object) -> Record {
-        // Requires the serde (with the derive feature) and serde_json crates.
         let meta: serde_json::Value = serde_json::from_slice(&object.metadata).unwrap_or_default();
         Record {
             name: meta["File Name"].as_str().unwrap_or("(unnamed)").to_owned(),
