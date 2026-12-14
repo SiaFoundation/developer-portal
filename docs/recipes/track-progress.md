@@ -9,7 +9,7 @@ Both `UploadOptions` and `DownloadOptions` accept a per-shard callback. Each inv
 
 ## Upload
 
-The upload callback fires for every shard the SDK pushes — **data shards plus parity shards**. With the default [erasure coding](../core-concepts/erasure-coding.md) that's roughly 3× the raw input, so use `encoded_size(raw_size, data_shards, parity_shards)` as the denominator, not the raw size.
+The upload callback fires for every data and parity shard, and the SDK always uploads whole slabs, so use `encoded_size(raw_size, data_shards, parity_shards)` as the denominator instead of the raw size. [Erasure Coding](../core-concepts/erasure-coding.md) explains why a small upload still sends a full slab.
 In every SDK, a shard can be reported twice: if the indexer rejects a slab because its upload took too long to pin, the SDK uploads the slab again. Without the cap in the examples below, the total can end above `encoded_size` and the percentage above 100%.
 
 === "Rust"
